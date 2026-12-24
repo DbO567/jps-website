@@ -39,10 +39,10 @@ button, input, select, textarea { font: inherit; }
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(14px);
 }
-.brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.03em; }
-.brand img { width: 56px; height: 56px; object-fit: contain; border-radius: 10px; }
-.brand span { font-size: 22px; line-height: 1; }
-.brand small { display: block; margin-top: 4px; font-size: 9px; font-weight: 700; letter-spacing: .18em; color: var(--muted); }
+.brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -.02em; }
+.brand-mark { display: inline-flex; align-items: center; font-family: "DM Serif Display", Georgia, serif; font-size: 28px; font-weight: 400; letter-spacing: .04em; color: var(--ink); line-height: 1; }
+.brand-rule { width: 1.5px; height: 22px; background: var(--amber); opacity: .85; }
+.brand-sub { font-size: 10px; font-weight: 800; letter-spacing: .22em; color: var(--muted); text-transform: uppercase; }
 .desktop-nav { display: flex; gap: 30px; margin-left: auto; font-size: 14px; font-weight: 600; color: var(--ink-2); }
 .desktop-nav a:hover { color: var(--amber); }
 .header-cta { padding: 12px 22px; border-radius: 999px; color: var(--paper); background: var(--ink); font-size: 13px; font-weight: 700; letter-spacing: .01em; transition: transform .2s ease, background .2s ease; }
