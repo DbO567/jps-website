@@ -568,5 +568,66 @@
       window.location.href = `mailto:bo@jpscups.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
   </script>
+  <script>
+    (function () {
+      var SITE_CODE = 'jpscups';
+      var EX_KEY = 'jps_exclude_analytics';
+      try {
+        var qs = new URLSearchParams(window.location.search || '');
+        if (qs.get('me') === '1' || qs.get('ignore_me') === '1') {
+          localStorage.setItem(EX_KEY, '1');
+          qs.delete('me'); qs.delete('ignore_me');
+          var cleanUrl = window.location.pathname + (qs.toString() ? '?' + qs.toString() : '') + (window.location.hash || '');
+          if (window.history && window.history.replaceState) window.history.replaceState({}, '', cleanUrl);
+          var pill = document.createElement('div');
+          pill.textContent = '✓ JPS Analytics paused on this device (self-excluded)';
+          pill.style.cssText = 'position:fixed;bottom:16px;right:16px;z-index:99999;background:#065f46;color:#fff;padding:8px 14px;border-radius:999px;font:600 12px/1.4 sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.22);';
+          document.body.appendChild(pill);
+          setTimeout(function () { pill.remove(); }, 6000);
+        } else if (qs.get('me') === '0') {
+          localStorage.removeItem(EX_KEY);
+        }
+        if (localStorage.getItem(EX_KEY) === '1' || navigator.webdriver) {
+          return;
+        }
+      } catch (_e) {}
+
+      var s = document.createElement('script');
+      s.setAttribute('data-goatcounter', 'https://' + SITE_CODE + '.goatcounter.com/count');
+      s.async = true;
+      s.src = 'https://gc.zgo.at/count.js';
+      document.body.appendChild(s);
+
+      function trackEvent(path, title) {
+        try {
+          if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+            window.goatcounter.count({ path: path, title: title || path, event: true });
+          }
+        } catch (_e) {}
+      }
+
+      document.addEventListener('click', function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+        if (!a) return;
+        var href = String(a.getAttribute('href') || '').trim();
+        if (/^mailto:bo@jpscups\.com/i.test(href)) {
+          trackEvent('/action/email-bo', 'Click Email bo@jpscups.com');
+        } else if (/wa\.me\//i.test(href)) {
+          trackEvent('/action/whatsapp', 'Click WhatsApp');
+        } else if (/tiktok\.com\//i.test(href)) {
+          trackEvent('/action/tiktok', 'Click TikTok');
+        } else if (/^#(hot-cups|iced-cups|ice-cream|roastery|bakery|seasonal|contact)$/i.test(href)) {
+          trackEvent('/section/' + href.slice(1), 'Nav: ' + href.slice(1));
+        }
+      }, true);
+
+      var form = document.getElementById('inquiry-form');
+      if (form) {
+        form.addEventListener('submit', function () {
+          trackEvent('/action/inquiry-submit', 'Submit Website Inquiry');
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
